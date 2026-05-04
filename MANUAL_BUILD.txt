@@ -1,0 +1,23 @@
+WINDOWS MANUAL BUILD INSTRUCTIONS
+==================================
+
+If build.bat doesn't work, run these commands manually in CMD:
+
+Step 1 - Open CMD and go to folder:
+    cd C:\Users\xiaoy\qpcr_analyzer
+
+Step 2 - Install dependencies:
+    E:\forge\python.exe -m pip install PyQt6 matplotlib scipy numpy pyinstaller
+
+Step 3 - Clean old builds:
+    if exist dist rmdir /s /q dist
+    if exist build rmdir /s /q build
+    if exist *.spec del /q *.spec
+
+Step 4 - Build executable:
+    E:\forge\python.exe -m PyInstaller --onefile --windowed --name qPCR_Analyzer --collect-all scipy --collect-all numpy --collect-all matplotlib --collect-all PyQt6 qpcr_analyzer.py
+
+Step 5 - Find your executable at:
+    C:\Users\xiaoy\qpcr_analyzer\dist\qPCR_Analyzer.exe
+
+That's it! Double-click qPCR_Analyzer.exe to run.
